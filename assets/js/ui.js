@@ -148,8 +148,10 @@
     S.userId = id;
     try { localStorage.setItem('minhaj.user', id); } catch (e) {}
     S.me = api('GET', '/api/me').data;
-    if (location.hash.indexOf('#/') !== 0) location.hash = '#/dashboard';
-    render();
+    S.route = 'dashboard';
+    S.params = {};
+    if (location.hash !== '#/dashboard') location.hash = '#/dashboard';
+    else render();
   }
 
   /* ---------- shell ---------- */

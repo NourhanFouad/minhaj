@@ -283,3 +283,5 @@ td .nm{font-weight:500}
 .more summary::-webkit-details-marker{display:none}
 .more summary::before{content:"+ "}
 .more[open] summary::before{content:"– "}
+
+section.card.card-pad > .chip{align-self:flex-start}

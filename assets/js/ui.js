@@ -172,8 +172,9 @@
       '<button class="btn btn-sm" id="switch">تبديل الحساب</button>' +
       '</div></aside>' +
       '<main id="view"></main></div>' +
-      '<nav class="tabbar">' + (TABS[role] || TABS.teacher).map(([r, label, ic]) =>
-        '<a href="#/' + r + '" ' + (S.route === r ? 'aria-current="page"' : '') + '>' + icon(ic) + '<span>' + label + '</span></a>').join('') + '</nav>';
+      '<nav class="tabbar">' + (NAV[role] || NAV.teacher).map(([label, r, ic]) =>
+        '<a href="#/' + r + '" ' + (S.route === r ? 'aria-current="page"' : '') + '>' + icon(ic) + '<span>' + label + '</span></a>').join('') +
+        '<a href="#/switch">' + icon('users') + '<span>تبديل الحساب</span></a></nav>';
     document.getElementById('switch').onclick = () => { S.userId = null; try { localStorage.removeItem('minhaj.user'); } catch (e) {} renderLogin(); };
     paintLog();
     renderView();
@@ -223,6 +224,7 @@
       homework: viewHomework, lessons: viewLessons, exams: viewExams, materials: viewMaterials,
       messages: viewMessages, notifications: viewNotifications, permissions: viewPermissions, codes: viewCodes
     };
+    if (S.route === 'switch') { S.userId = null; try { localStorage.removeItem('minhaj.user'); } catch (e) {} return renderLogin(); }
     const fn = map[S.route] || viewDashboard;
     el.innerHTML = fn();
     bind(el);

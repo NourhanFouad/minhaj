@@ -257,10 +257,12 @@ td .nm{font-weight:500}
   .login-panel{padding:26px 20px 40px}
   .tabbar{
     display:flex; position:fixed; inset-inline:0; bottom:0; z-index:45;
-    background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-top:1px solid var(--line);
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content:space-around;
+    background:rgba(255,255,255,.97); backdrop-filter:blur(10px); border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom)); gap:2px;
+    justify-content:flex-start; overflow-x:auto; scrollbar-width:none;
   }
-  .tabbar a{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10.5px; color:var(--muted); padding:4px 6px; border-radius:10px; min-width:56px}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar a{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10.5px; color:var(--muted); padding:4px 6px; border-radius:10px; min-width:64px; flex:none}
   .tabbar a[aria-current="page"]{color:var(--accent); font-weight:600}
   .tabbar .ico{font-size:17px}
   .log-toggle{bottom:74px}

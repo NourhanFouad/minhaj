@@ -129,8 +129,8 @@
           : students.filter((s) => s.groupIds[0] === g.id).forEach((s, idx) => {
               const r = rnd();
               marks[s.id] = r > 0.12 ? 'present' : r > 0.06 ? 'late' : 'absent';
-              if (idx === 3 && g.id === 'g-1') marks[s.id] = 'absent';
-              if (idx === 6 && g.id === 'g-1') marks[s.id] = 'absent';
+              if (idx === 3 && g.id === 'g-1' && rnd() < 0.45) marks[s.id] = 'absent';
+              if (idx === 6 && g.id === 'g-1' && rnd() < 0.3) marks[s.id] = 'late';
             });
         attendance[id] = marks;
       }

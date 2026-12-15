@@ -112,12 +112,17 @@
     const app = document.getElementById('app');
     const users = M.api.users();
     const groupsOfRole = [['teacher', 'مدرس'], ['assistant', 'مساعد'], ['student', 'طالب'], ['parent', 'ولي أمر'], ['admin', 'إدارة']];
+    const acctBtn = (u, label) => '<button class="acct" data-login="' + esc(u.id) + '">' + avatar(u) +
+      '<span><span class="nm">' + esc(u.name) + '</span><span class="rl">' + esc(u.sub || label) + '</span></span>' +
+      '<span class="go">دخول ←</span></button>';
     const rows = groupsOfRole.map(([role, label]) => {
       const list = users.filter((u) => u.role === role);
-      return '<div style="margin-top:6px"><p class="section-title">' + label + (list.length > 1 ? ' — ' + list.length + ' حسابات' : '') + '</p><div class="acct-list">' + list.map((u) =>
-        '<button class="acct" data-login="' + esc(u.id) + '">' + avatar(u) +
-        '<span><span class="nm">' + esc(u.name) + '</span><span class="rl">' + esc(u.sub || label) + '</span></span>' +
-        '<span class="go">دخول ←</span></button>').join('') + '</div></div>';
+      const head = list.slice(0, role === 'student' || role === 'parent' ? 2 : 3);
+      const rest = list.slice(head.length);
+      return '<div style="margin-top:6px"><p class="section-title">' + label + (list.length > 1 ? ' — ' + list.length + ' حسابات' : '') + '</p>' +
+        '<div class="acct-list">' + head.map((u) => acctBtn(u, label)).join('') + '</div>' +
+        (rest.length ? '<details class="more"><summary>عرض باقي ' + rest.length + ' حساب</summary><div class="acct-list" style="margin-top:8px">' + rest.map((u) => acctBtn(u, label)).join('') + '</div></details>' : '') +
+        '</div>';
     }).join('');
     app.innerHTML =
       '<div class="login">' +
